@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Parking Madurai 🚗</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+
+  <!-- ===================================================
+    HEADER / NAVIGATION
+  =================================================== -->
+  <header class="header">
+    <div class="header-inner">
+      <div class="logo">
+        <span class="logo-icon">🚗</span>
+        <div>
+          <span class="logo-title">ParkMadurai</span>
+          <span class="logo-sub">Smart Parking Finder</span>
+        </div>
+      </div>
+      <div class="header-right">
+
+        <span class="live-badge">
+          <span class="pulse-dot"></span> LIVE
+        </span>
+        <a href="/owner" class="btn-owner">Owner Portal →</a><a href="/history" class="btn-owner">History →</a>
+        <a href="/login" class="btn-owner">Login</a>
+<a href="/admin" class="btn-owner">Admin</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================================================
+    HERO SECTION
+  =================================================== -->
+  <section class="hero">
+    <div class="hero-content">
+      <h1 class="hero-title">Find Parking in<br/><span class="highlight">Madurai</span> Instantly</h1>
+      <p class="hero-sub">Search live parking slots near Meenakshi Temple, Railway Junction, Airport & more</p>
+
+      <!-- Search Bar -->
+      <div class="search-box">
+        <span class="search-icon">🔍</span>
+        <input
+          type="text"
+          id="searchInput"
+          placeholder="Search area... e.g. Meenakshi Temple"
+          class="search-input"
+        />
+        <button onclick="searchParking()" class="search-btn">Find Parking</button>
+      </div>
+
+      <!-- Quick Filter Chips -->
+      <div class="area-chips">
+        <button class="chip active" onclick="filterByArea('')">All Areas</button>
+        <button class="chip" onclick="filterByArea('Meenakshi Temple')">Meenakshi Temple</button>
+        <button class="chip" onclick="filterByArea('Periyar Bus Stand')">Bus Stand</button>
+        <button class="chip" onclick="filterByArea('Railway Junction')">Railway</button>
+        <button class="chip" onclick="filterByArea('Mattuthavani')">Mattuthavani</button>
+        <button class="chip" onclick="filterByArea('Airport')">Airport</button>
+        <button class="chip" onclick="filterByArea('Kovalan Nagar')">Kovalan Nagar</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================
+    STATS BAR
+  =================================================== -->
+  <section class="stats-bar">
+    <div class="stat-item">
+      <span class="stat-num" id="statTotal">6</span>
+      <span class="stat-label">Locations</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num" id="statAvailable">0</span>
+      <span class="stat-label">Available Slots</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num" id="statReservations">0</span>
+      <span class="stat-label">Reservations Today</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num">₹10+</span>
+      <span class="stat-label">Starting Price/hr</span>
+    </div>
+  </section>
+
+  <!-- ===================================================
+    PARKING CARDS GRID
+  =================================================== -->
+  <main class="main-content">
+    <div class="section-header">
+      <h2 class="section-title">Available Parking Locations</h2>
+      <span class="results-count" id="resultsCount">Loading...</span>
+    </div>
+
+    <div class="cards-grid" id="parkingGrid">
+      <!-- Cards will be injected here by JavaScript -->
+      <div class="loading-state">
+        <div class="spinner"></div>
+        <p>Finding parking spots near you...</p>
+      </div>
+    </div>
+  </main>
+
+  <!-- ===================================================
+    RESERVE MODAL
+  =================================================== -->
+  <div class="modal-overlay" id="reserveModal" style="display:none">
+    <div class="modal">
+      <button class="modal-close" onclick="closeModal()">✕</button>
+      <h2 class="modal-title">🅿️ Reserve Parking Slot</h2>
+      <div id="modalLocationInfo" class="modal-location-info"></div>
+
+      <div class="form-group">
+        <label>Your Name *</label>
+        <input type="text" id="driverName" placeholder="e.g. Murugan Rajan" class="form-input" />
+      </div>
+      <div class="form-group">
+        <label>Vehicle Number *</label>
+        <input type="text" id="vehicleNumber" placeholder="e.g. TN58 AB 1234" class="form-input" />
+      </div>
+      <div class="form-group">
+        <label>Duration (Hours) *</label>
+        <div class="hours-selector">
+          <button onclick="changeHours(-1)" class="hour-btn">−</button>
+          <span id="hoursDisplay" class="hours-num">1</span>
+          <button onclick="changeHours(1)" class="hour-btn">+</button>
+          <span class="hours-unit">hour(s)</span>
+        </div>
+      </div>
+      <div class="amount-display">
+        <span>Total Amount:</span>
+        <span id="totalAmount" class="amount-value">₹0</span>
+      </div>
+      <button onclick="proceedToPayment()" class="btn-pay">
+        💳 Pay with Razorpay
+      </button>
+      <p class="payment-note">🔒 Secure test payment · No real money charged</p>
+    </div>
+  </div>
+
+  <!-- ===================================================
+    SUCCESS MODAL
+  =================================================== -->
+  <div class="modal-overlay" id="successModal" style="display:none">
+    <div class="modal modal-success">
+      <div class="success-icon">✅</div>
+      <h2>Parking Reserved!</h2>
+      <div id="successDetails" class="success-details"></div>
+      <button onclick="closeSuccessModal()" class="btn-pay">Done</button>
+    </div>
+  </div>
+<div id="ticketModal" class="ticket-modal" style="display:none">
+
+  <div class="ticket-card">
+
+    <div id="ticketContent">
+
+      <h2>🎉 Booking Confirmed</h2>
+
+      <div id="qrcode"></div>
+
+      <div id="ticketInfo"></div>
+
+    </div>
+
+    <button class="btn-reserve" onclick="closeTicket()">
+      Close
+    </button>
+
+    <button class="btn-reserve btn-download" onclick="downloadTicket()">
+      Download Ticket
+    </button>
+
+  </div>
+
+</div>
+  
+  <!-- ===================================================
+    RAZORPAY SDK (Test Mode)
+  =================================================== -->
+  <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+
+  <!-- Socket.IO Client (loaded from our server) -->
+  <script src="/socket.io/socket.io.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script><!-- Our Main JS -->
+  <script src="/js/app.js"></script>
+</body>
+
+</html>

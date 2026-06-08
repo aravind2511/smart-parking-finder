@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login | ParkMadurai</title>
+  <link rel="stylesheet" href="/css/login.css">
+</head>
+<body>
+
+<div class="login-page">
+  <div class="login-card">
+    <div class="logo">🚗</div>
+    <h1>Welcome Back</h1>
+    <p>Login to Smart Parking Madurai</p>
+
+    <div class="role-tabs">
+      <button class="role active" onclick="setRole('admin')">Admin</button>
+      <button class="role" onclick="setRole('owner')">Owner</button>
+      <button class="role" onclick="setRole('driver')">Driver</button>
+    </div>
+
+    <input type="email" id="email" placeholder="Email Address">
+    <input type="password" id="password" placeholder="Password">
+
+    <button class="login-btn" onclick="loginUser()">
+      <span>Login</span>
+    </button>
+
+    <p class="hint">
+      Admin: admin@parking.com / admin123
+    </p>
+
+    <div id="loginMsg"></div>
+  </div>
+</div>
+
+<script src="/js/login.js"></script>
+</body>
+</html>

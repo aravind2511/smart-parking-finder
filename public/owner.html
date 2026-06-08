@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Owner Portal</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+
+<header class="header">
+  <div class="header-inner">
+
+    <div class="logo">
+      <span class="logo-icon">🏢</span>
+      <div>
+        <span class="logo-title">Owner Portal</span>
+        <span class="logo-sub">Manage your parking spaces</span>
+      </div>
+    </div>
+
+    <div class="header-right">
+      <a href="/" class="btn-owner">Driver</a>
+      <a href="/history" class="btn-owner">History</a>
+      <button onclick="logout()" class="btn-owner">Logout</button>
+    </div>
+
+  </div>
+</header>
+
+<main class="main-content">
+
+  <h2 class="section-title">Owner Dashboard</h2>
+
+  <section class="stats-bar">
+    <div class="stat-item">
+      <span class="stat-num" id="ownerLocations">0</span>
+      <span class="stat-label">My Locations</span>
+    </div>
+
+    <div class="stat-item">
+      <span class="stat-num" id="ownerBookings">0</span>
+      <span class="stat-label">Bookings</span>
+    </div>
+
+    <div class="stat-item">
+      <span class="stat-num" id="ownerRevenue">₹0</span>
+      <span class="stat-label">Revenue</span>
+    </div>
+
+    <div class="stat-item">
+      <span class="stat-num" id="ownerFreeSlots">0</span>
+      <span class="stat-label">Free Slots</span>
+    </div>
+  </section>
+<div class="stat-item">
+  <span class="stat-num" id="todayRevenue">₹0</span>
+  <span class="stat-label">Today Revenue</span>
+</div>
+
+<div class="stat-item">
+  <span class="stat-num" id="totalRevenue">₹0</span>
+  <span class="stat-label">Total Revenue</span>
+</div>
+  <h2 class="section-title">Add Parking Location</h2>
+
+  <div class="parking-card">
+    <div class="form-group">
+      <label>Parking Name</label>
+      <input id="ownerName" class="form-input" placeholder="e.g. Kalavasal Parking">
+    </div>
+
+    <div class="form-group">
+      <label>Area</label>
+      <input id="ownerArea" class="form-input" placeholder="e.g. Kalavasal">
+    </div>
+
+    <div class="form-group">
+      <label>Address</label>
+      <input id="ownerAddress" class="form-input" placeholder="Full address">
+    </div>
+
+    <div class="form-group">
+      <label>Total Slots</label>
+      <input id="ownerSlots" type="number" class="form-input" placeholder="e.g. 50">
+    </div>
+
+    <div class="form-group">
+      <label>Price Per Hour</label>
+      <input id="ownerPrice" type="number" class="form-input" placeholder="e.g. 20">
+    </div>
+
+    <div class="form-group">
+      <label>Amenities</label>
+      <div class="amenities">
+        <label><input type="checkbox" class="amenity-check" value="CCTV"> CCTV</label>
+        <label><input type="checkbox" class="amenity-check" value="Security Guard"> Security Guard</label>
+        <label><input type="checkbox" class="amenity-check" value="Covered Parking"> Covered Parking</label>
+        <label><input type="checkbox" class="amenity-check" value="Two Wheeler Parking"> Two Wheeler Parking</label>
+        <label><input type="checkbox" class="amenity-check" value="Digital Payment"> Digital Payment</label>
+      </div>
+    </div>
+
+    <button onclick="addParkingLocation()" class="btn-reserve">
+      List My Parking Space
+    </button>
+  </div>
+
+  <h2 class="section-title">Update Live Occupancy</h2>
+
+  <div class="parking-card">
+    <div class="form-group">
+      <label>Select Parking</label>
+      <select id="updateLocationId" class="form-input" onchange="onSelectLocation()">
+        <option value="">Choose a location...</option>
+      </select>
+    </div>
+
+    <div id="occupancyPanel" style="display:none">
+      <p><strong>Total Slots:</strong> <span id="occTotal">0</span></p>
+      <p><strong>Current Occupied:</strong> <span id="occCurrent">0</span></p>
+      <p><strong>Available:</strong> <span id="occAvail">0</span></p>
+
+      <div class="form-group">
+        <label>New Occupied Slots</label>
+        <input id="newOccupied" type="number" class="form-input">
+      </div>
+
+      <button onclick="updateOccupancy()" class="btn-reserve">
+        Broadcast Live Update
+      </button>
+    </div>
+  </div>
+
+  <h2 class="section-title">My Parking Locations</h2>
+
+  <div id="ownerLocationsList" class="cards-grid">
+    Loading...
+  </div>
+
+  <h2 class="section-title">My Bookings</h2>
+
+  <div id="ownerReservationsList" class="reservation-grid">
+    Loading bookings...
+  </div>
+
+</main>
+
+<script src="/socket.io/socket.io.js"></script>
+<script src="/js/owner.js"></script>
+
+</body>
+</html>

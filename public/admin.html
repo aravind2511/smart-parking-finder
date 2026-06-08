@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Admin Dashboard</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+
+<header class="header">
+  <div class="header-inner">
+
+    <div class="logo">
+      <span class="logo-icon">📊</span>
+      <div>
+        <span class="logo-title">Admin Dashboard</span>
+        <span class="logo-sub">Smart Parking Madurai</span>
+      </div>
+    </div>
+
+    <div class="header-right">
+      <button onclick="logout()" class="btn-owner">Logout</button>
+      <a href="/" class="btn-owner">Driver</a>
+      <a href="/owner" class="btn-owner">Owner</a>
+      <a href="/history" class="btn-owner">History</a>
+    </div>
+
+  </div>
+</header>
+
+<section class="stats-bar">
+  <div class="stat-item">
+    <span class="stat-num" id="totalLocations">0</span>
+    <span class="stat-label">Locations</span>
+  </div>
+
+  <div class="stat-item">
+    <span class="stat-num" id="totalSlots">0</span>
+    <span class="stat-label">Total Slots</span>
+  </div>
+
+  <div class="stat-item">
+    <span class="stat-num" id="freeSlots">0</span>
+    <span class="stat-label">Free Slots</span>
+  </div>
+
+  <div class="stat-item">
+    <span class="stat-num" id="totalRevenue">₹0</span>
+    <span class="stat-label">Revenue</span>
+  </div>
+</section>
+
+<main class="main-content">
+
+  <h2 class="section-title">Parking Overview</h2>
+  <div id="adminList" class="cards-grid">
+    Loading...
+  </div>
+
+  <h2 class="section-title">Recent Reservations</h2>
+  <div id="reservationList" class="reservation-grid">
+    Loading reservations...
+  </div>
+
+</main>
+
+<script src="/socket.io/socket.io.js"></script>
+<script src="/js/admin.js"></script>
+
+</body>
+</html>
